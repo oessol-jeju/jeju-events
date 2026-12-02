@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>동백꽃 당신 — 몽펠리에 2026</title>
+<style>
+:root{--paper:#0d0b0a;--card:#16130f;--ink:#f3ede3;--soft:#8b8276;--line:#2c2722;--seal:#b3202a;--focus:#6fa3bf}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;padding:16px}
+form{width:100%;max-width:360px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:28px 24px}
+.e{font-size:12px;letter-spacing:.2em;color:var(--focus)}
+h1{font-size:28px;margin:10px 0 4px;font-family:"Noto Serif KR","Apple SD Gothic Neo",serif}h1 em{font-style:normal;color:#d9484f}
+p{margin:0 0 18px;color:var(--soft);font-size:14px}
+label{display:block;font-size:13px;color:var(--soft);margin-bottom:6px}
+input{width:100%;font:inherit;font-size:18px;padding:10px 12px;border:1px solid var(--line);border-radius:4px;background:#0d0b0a;color:var(--ink)}
+button{width:100%;margin-top:12px;font:inherit;font-weight:600;padding:11px;border:0;border-radius:4px;background:var(--seal);color:#fff;cursor:pointer}
+button[disabled]{opacity:.6;cursor:default}input:focus-visible,button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#m{min-height:1.4em;margin:10px 0 0;font-size:14px;color:#d9484f}
+</style></head><body>
+<form id="f" autocomplete="off"><div class="e">MONTPELLIER 2026</div><h1>동백꽃 <em>당신</em></h1><p>초대받은 분만 볼 수 있습니다.</p>
+<label for="p">비밀번호</label><input id="p" type="password" inputmode="numeric" autofocus required>
+<button id="b">열기</button><div id="m" role="status"></div></form>
+<script>
+const D={s:"@@S@@",i:"@@I@@",n:@@N@@,c:"@@C@@"};
+const ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function open_(pw){
+  const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw.normalize("NFKC")),"PBKDF2",false,["deriveKey"]);
+  const k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:ub(D.s),iterations:D.n,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["decrypt"]);
+  const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:ub(D.i)},k,ub(D.c));
+  return new TextDecoder().decode(pt);}
+async function go(pw,quiet){const b=document.getElementById("b"),m=document.getElementById("m");b.disabled=true;if(!quiet)m.textContent="여는 중입니다…";
+  try{const h=await open_(pw);try{sessionStorage.setItem("mtp_pw",pw)}catch(e){}document.open();document.write(h);document.close();}
+  catch(e){b.disabled=false;m.textContent=quiet?"":(crypto.subtle?"비밀번호가 맞지 않습니다.":"이 브라우저에서는 열 수 없습니다.");try{sessionStorage.removeItem("mtp_pw")}catch(e){}}}
+document.getElementById("f").addEventListener("submit",e=>{e.preventDefault();go(document.getElementById("p").value,false)});
+try{const s=sessionStorage.getItem("mtp_pw");if(s)go(s,true)}catch(e){}
+</script></body></html>
