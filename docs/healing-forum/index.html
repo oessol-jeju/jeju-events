@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 제주 치유관광 활성화 포럼 — 모바일 자료집</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* VOICE: 행사 당일 손에 쥐는 차분한 자료집 — 공공 포럼답게 단정하게
+   IDEA: 숲길 표지의 종이 자료집을 휴대전화로 넘겨 보는 것
+   PICTURE: 가을 숲길 사진 표지, 발표 화면 자체가 본문
+   COLOUR and TYPE: 깊은 숲 녹색 + 종이색 + 연두 강조 / Pretendard
+   LAYOUT: 휴대전화 한 열(최대 560px), 아래 탭 4개, 해시로 화면 전환 */
+:root{color-scheme:light dark;--forest:#12291c;--forest2:#1d3a29;--lime:#bccb6a;--paper:light-dark(#f3f1ea,#0f1c14);--card:light-dark(#fff,#18291f);--ink:light-dark(#14211a,#e8ece4);--mute:light-dark(#5d6a61,#a3b0a6);--line:light-dark(#dfe3da,#2a3d31);--tag:light-dark(#4f6b2a,#c9d681)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--forest);color:var(--ink);font:16px/1.55 "Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.app{max-width:560px;margin:0 auto;min-height:100%;background:var(--paper);position:relative;padding-bottom:72px}
+.view{display:none}.view.on{display:block}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+/* cover */
+#cover{position:relative;min-height:calc(100dvh - 0px);margin-bottom:-72px;color:#fff;background:#203222 url(cover.jpg) center/cover no-repeat}
+#cover::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,24,15,.55) 0%,rgba(10,24,15,.2) 45%,rgba(10,24,15,.85) 100%)}
+.cv{position:relative;min-height:100dvh;display:flex;flex-direction:column;padding:48px 26px 104px}
+.chip{display:inline-block;align-self:flex-start;background:var(--lime);color:var(--forest);font-size:13px;font-weight:700;padding:3px 9px;border-radius:4px}
+.cv h1{font-size:clamp(40px,12vw,54px);line-height:1.08;letter-spacing:-.02em;margin:18px 0 12px;font-weight:800;text-wrap:balance}
+.cv .sub{font-size:19px;font-weight:600;margin:0 0 18px}
+.cv .when{font-size:15px;line-height:1.7;opacity:.92;margin:0}
+.cv .grow{flex:1}
+.btn{display:block;width:100%;min-height:52px;border-radius:12px;border:0;font-weight:700;font-size:17px;margin-top:10px;text-align:center;text-decoration:none;line-height:52px}
+.btn.pri{background:var(--lime);color:var(--forest)}
+.btn.ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.55)}
+.credit{font-size:13px;opacity:.75;text-align:right;margin-top:14px}
+/* headers */
+.hd{background:var(--forest);color:#fff;padding:34px 22px 26px}
+.hd .k{font-size:13px;color:var(--lime);font-weight:700;margin:0 0 6px}
+.hd h2{font-size:30px;line-height:1.15;margin:0;font-weight:800;text-wrap:balance}
+.hd p{margin:8px 0 0;font-size:15px;opacity:.85}
+.back{background:none;border:0;color:#fff;opacity:.85;padding:0;min-height:44px;font-size:15px}
+.pad{padding:18px 16px 28px}
+/* contents */
+.toc{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.toc button{width:100%;display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:6px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 14px 14px 12px;min-height:72px}
+.toc .n{font-size:18px;font-weight:800}
+.toc .t{font-size:13px;color:var(--tag);font-weight:700;display:block}
+.toc .w{font-size:16px;font-weight:700;display:block;line-height:1.35}
+.toc .r{font-size:13px;color:var(--mute);display:block;margin-top:2px}
+.toc .st{font-size:13px;color:var(--mute);white-space:nowrap}
+.toc .st.ok{color:var(--tag);font-weight:700}
+/* program */
+.prog{list-style:none;margin:0;padding:0}
+.prog li{display:grid;grid-template-columns:62px 1fr;gap:10px;padding:13px 4px;border-bottom:1px solid var(--line)}
+.prog .tm{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.prog .ti{font-weight:700}
+.prog .ds{font-size:15px;color:var(--mute);margin-top:2px}
+.prog li.talk .ti{color:var(--tag)}
+.prog li button{background:none;border:0;padding:6px 0 0;color:var(--tag);font-weight:700;font-size:15px;min-height:36px}
+.info{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:15px;line-height:1.75}
+.info b{display:inline-block;width:4.2em;color:var(--mute);font-weight:600}
+/* talk */
+.speaker{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-top:12px}
+.speaker b{font-size:19px}.speaker span{font-size:14px;opacity:.85}
+.rule{width:44px;height:3px;background:var(--lime);margin-top:16px;border-radius:2px}
+.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;background:#0c1810;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;position:relative}
+.sl img{width:100%;height:100%;object-fit:contain;display:block}
+.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:12px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+.bar button{min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:15px}
+.bar button.nx{background:var(--forest);color:#fff;border-color:var(--forest)}
+.bar button:disabled{opacity:.35}
+.cnt{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap;text-align:center}
+.cnt small{display:block;font-size:13px;font-weight:500;color:var(--mute);max-width:11em;overflow:hidden;text-overflow:ellipsis}
+.hint{font-size:13px;color:var(--mute);text-align:center;margin:8px 0 0}
+.sec{font-size:17px;font-weight:800;margin:24px 0 10px}
+.parts{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.parts button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:0 14px;min-height:40px;font-size:15px}
+.parts button b{color:var(--tag);margin-right:4px}
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.thumbs button{border:2px solid transparent;background:var(--card);border-radius:8px;padding:0;overflow:hidden;position:relative}
+.thumbs button.cur{border-color:var(--lime)}
+.thumbs img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.thumbs span{position:absolute;left:4px;bottom:4px;background:rgba(10,24,15,.78);color:#fff;font-size:13px;line-height:1;padding:3px 5px;border-radius:4px}
+.wait{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:32px 18px;text-align:center;color:var(--mute)}
+.wait b{display:block;color:var(--ink);font-size:17px;margin-bottom:6px}
+.people{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.people li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.people b{font-size:16px;margin-right:6px}.people span{font-size:14px;color:var(--mute)}
+.people .lead{font-size:13px;font-weight:700;color:var(--tag);display:block}
+/* zoom */
+#zoom{position:fixed;inset:0;background:#05100a;z-index:20;display:none;flex-direction:column}
+#zoom.on{display:flex}
+#zoom .zt{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;color:#fff;gap:8px}
+#zoom .zt button{background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:10px;min-height:44px;padding:0 14px;font-weight:700}
+#zoom .zs{flex:1;overflow:auto;display:flex}
+#zoom img{margin:auto;width:100%;max-width:none;display:block}
+#zoom.big img{width:220%}
+/* tabs */
+.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:1px solid var(--line);z-index:10;padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{background:none;border:0;min-height:60px;font-size:13px;font-weight:600;color:var(--mute);position:relative}
+.tabs button.on{color:var(--ink)}
+.tabs button.on::before{content:"";position:absolute;top:8px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--lime)}
+.foot{font-size:13px;color:var(--mute);text-align:center;padding:8px 16px 18px;line-height:1.7}
+@media(prefers-reduced-motion:no-preference){.deck{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<section class="view" id="cover" aria-label="표지">
+  <div class="cv">
+    <span class="chip">모바일 자료집</span>
+    <h1>2026 제주<br>치유관광<br>활성화 포럼</h1>
+    <p class="sub">제주의 숲, 치유관광의 길을 묻다</p>
+    <p class="when">2026. 12. 15.(화) 14:00~17:20<br>WE 호텔 제주 에메랄드홀</p>
+    <div class="grow"></div>
+    <a class="btn pri" href="#contents">자료집 열기</a>
+    <a class="btn ghost" href="#program">프로그램 보기</a>
+    <div class="credit">사진 유상호</div>
+  </div>
+</section>
+
+<section class="view" id="contents" aria-label="목차">
+  <div class="hd"><p class="k">목차</p><h2>순서별로 바로 들어가기</h2></div>
+  <div class="pad"><ul class="toc" id="toc"></ul></div>
+  <p class="foot">발표 자료는 받는 대로 이곳에 올립니다.</p>
+</section>
+
+<section class="view" id="program" aria-label="프로그램">
+  <div class="hd"><p class="k">프로그램</p><h2>12월 15일(화) 시간표</h2><p>등록 13:30 · 개회 14:00 · 폐회 17:20</p></div>
+  <div class="pad">
+    <ul class="prog" id="prog"></ul>
+    <div class="info">
+      <div><b>장소</b>WE 호텔 제주 에메랄드홀(서귀포)</div>
+      <div><b>주최</b>제주특별자치도</div>
+      <div><b>주관</b>서귀포시, 제주관광공사</div>
+      <div><b>문의</b>포럼 운영사무국 064-748-5885</div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="talk" aria-label="발표"></section>
+
+<section class="view" id="discussion" aria-label="종합토론">
+  <div class="hd"><button class="back" data-go="contents">‹ 목차</button><p class="k">04 · 종합토론 · 16:00~17:20</p><h2>제주 치유관광 활성화를 위한 협력·실행 방안</h2><div class="rule"></div></div>
+  <div class="pad"><ul class="people" id="people"></ul></div>
+</section>
+
+<nav class="tabs" aria-label="화면">
+  <button data-go="cover">표지</button><button data-go="contents">목차</button><button data-go="talk-2">발표</button><button data-go="program">프로그램</button>
+</nav>
+</div>
+
+<div id="zoom" role="dialog" aria-label="발표 화면 크게 보기">
+  <div class="zt"><button id="zclose">닫기</button><span id="zno"></span><button id="zsize">더 크게</button></div>
+  <div class="zs"><img id="zimg" alt=""></div>
+</div>
+
+<script>
+{
+const T2=['표지','발표 순서','왜 지금, 산림치유인가','PART 2 · 산림치유 정책·연구 성과와 추진 과제','정책 추진 경과와 현황','연구개발 성과','대표 성과 ① 의과학적 근거','대표 성과 ② 보건의료·사회서비스 연계','추진 과제 ① 데이터','추진 과제 ② 제도 기반','PART 3 · 산림치유 인프라와 지역 자원','인프라 현황','이용 구조의 한계','PART 4 · 국립진안고원산림치유원 사례','조성 개요','지역상생 거버넌스','지역 연계 성과','운영 현황','시사점','PART 5 · 치유관광으로의 확장','전망 ① 기반','전망 ② 선도','확장 방안','제주 시사점 ① 자원','제주 시사점 ② 모델','맺음말','감사합니다'];
+const talks=[
+ {id:'talk-k',no:'01',kind:'기조강연',time:'14:25',title:'세계적인 숲이 제주의 숲이다',who:'신원섭',role:'세계산림치유포럼 회장(전 산림청장)',n:0},
+ {id:'talk-1',no:'02',kind:'주제발표 1',time:'15:00',title:'치유관광 협력 모델',sub:'서귀포 치유의 숲 사례를 중심으로',who:'양은영',role:'서귀포 치유의 숲 주무관',n:0},
+ {id:'talk-2',no:'03',kind:'주제발표 2',time:'15:20',title:'숲이 여는 치유관광의 내일',sub:'과학적 근거로 앞서가는 산림치유 모델',who:'이현진',role:'국립산림과학원 산림휴먼서비스연구과 박사',n:27,dir:'slides/p2/',titles:T2,
+  parts:[[3,'왜 지금, 산림치유인가'],[4,'정책·연구 성과와 추진 과제'],[11,'인프라와 지역 자원'],[14,'국립진안고원산림치유원'],[20,'치유관광으로의 확장']]}
+];
+const prog=[
+ ['13:30','등록'],['14:00','참석자 소개'],['14:05','개회사','제주관광공사 사장'],['14:15','환영사','서귀포시장'],
+ ['14:25','기조강연','세계적인 숲이 제주의 숲이다 · 신원섭 세계산림치유포럼 회장(전 산림청장)','talk-k'],
+ ['14:45','기념 촬영'],['14:50','휴식'],
+ ['15:00','주제발표 1','치유관광 협력 모델: 서귀포 치유의 숲 사례를 중심으로 · 양은영 서귀포 치유의 숲 주무관','talk-1'],
+ ['15:20','주제발표 2','숲이 여는 치유관광의 내일: 과학적 근거로 앞서가는 산림치유 모델 · 이현진 국립산림과학원 박사','talk-2'],
+ ['15:40','휴식'],
+ ['16:00','종합토론','제주 치유관광 활성화를 위한 협력·실행 방안 · 좌장 최준석 제주관광학회 회장, 토론자 6명','discussion'],
+ ['17:20','폐회']
+];
+const people=[['좌장','최준석','제주관광학회 회장'],['','한덕환','제주특별자치도 관광정책과장'],['','현은정','서귀포시 청정환경국장'],['','고미','제주특별자치도의회 홍보담당관'],['','한영조','제주산림치유지도사협회 회장'],['','문명호','제주특별자치도관광협회 마케팅실장'],['','김순영','WE호텔 웰니스센터장']];
+const $=s=>document.querySelector(s);
+const pad=i=>String(i).padStart(2,'0');
+
+$('#toc').innerHTML=
+ `<li><button data-go="program"><span class="n">00</span><span><span class="t">프로그램</span><span class="w">시간표</span><span class="r">12. 15.(화) 13:30 등록 · 14:00 개회</span></span><span class="st">›</span></button></li>`+
+ talks.map(t=>`<li><button data-go="${t.id}"><span class="n">${t.no}</span><span><span class="t">${t.kind} · ${t.time}</span><span class="w">${t.title}</span><span class="r">${t.who} · ${t.role}</span></span><span class="st${t.n?' ok':''}">${t.n?t.n+'쪽 ›':'준비 중 ›'}</span></button></li>`).join('')+
+ `<li><button data-go="discussion"><span class="n">04</span><span><span class="t">종합토론 · 16:00</span><span class="w">협력·실행 방안</span><span class="r">좌장 최준석 · 토론자 6명</span></span><span class="st">›</span></button></li>`;
+
+$('#prog').innerHTML=prog.map(([tm,ti,ds,go])=>`<li class="${go?'talk':''}"><span class="tm">${tm}</span><span><div class="ti">${ti}</div>${ds?`<div class="ds">${ds}</div>`:''}${go?`<button data-go="${go}">${go==='discussion'?'토론자 보기':'발표 자료 보기'} ›</button>`:''}</span></li>`).join('');
+
+$('#people').innerHTML=people.map(([l,n,r])=>`<li>${l?`<span class="lead">${l}</span>`:''}<b>${n}</b><span>${r}</span></li>`).join('');
+
+let cur=null,idx=0;
+function renderTalk(t){
+  cur=t;idx=0;
+  const head=`<div class="hd"><button class="back" data-go="contents">‹ 목차</button><p class="k">${t.no} · ${t.kind} · ${t.time}</p><h2>${t.title}</h2>${t.sub?`<p>${t.sub}</p>`:''}<div class="speaker"><b>${t.who}</b><span>${t.role}</span></div><div class="rule"></div></div>`;
+  if(!t.n){$('#talk').innerHTML=head+`<div class="pad"><div class="wait"><b>발표 자료 준비 중</b>자료를 받는 대로 이 자리에 올립니다.</div></div>`;return}
+  const sl=Array.from({length:t.n},(_,i)=>`<div class="sl"><img src="${t.dir}${pad(i+1)}.jpg" alt="${i+1}쪽 · ${t.titles[i]}" loading="${i<2?'eager':'lazy'}" data-i="${i}"></div>`).join('');
+  $('#talk').innerHTML=head+
+   `<div class="deck" id="deck" tabindex="0" aria-label="발표 화면, 옆으로 넘기기">${sl}</div>
+    <div class="bar"><button id="pv">‹ 이전</button><div class="cnt" aria-live="polite"><span id="no">1 / ${t.n}</span><small id="nt">${t.titles[0]}</small></div><button id="nx" class="nx">다음 ›</button></div>
+    <div class="pad"><p class="hint">옆으로 밀어 넘기고, 화면을 누르면 크게 봅니다.</p>
+    <div class="sec">발표 순서</div><div class="parts">${t.parts.map(([p,l],k)=>`<button data-s="${p-1}"><b>${k+1}</b>${l}</button>`).join('')}</div>
+    <div class="sec">전체 화면 ${t.n}쪽</div><div class="thumbs">${Array.from({length:t.n},(_,i)=>`<button data-s="${i}" aria-label="${i+1}쪽 · ${t.titles[i]}"><img src="${t.dir}t${pad(i+1)}.jpg" alt="" loading="lazy"><span>${i+1}</span></button>`).join('')}</div></div>`;
+  const deck=$('#deck');
+  let tick=0;
+  deck.addEventListener('scroll',()=>{cancelAnimationFrame(tick);tick=requestAnimationFrame(()=>{const i=Math.round(deck.scrollLeft/deck.clientWidth);if(i!==idx){idx=i;sync()}})});
+  $('#pv').onclick=()=>go(idx-1);$('#nx').onclick=()=>go(idx+1);
+  deck.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(idx+1);e.preventDefault()}if(e.key==='ArrowLeft'){go(idx-1);e.preventDefault()}});
+  deck.addEventListener('click',e=>{const im=e.target.closest('img');if(im)openZoom(+im.dataset.i)});
+  sync();
+}
+function go(i){if(!cur||!cur.n)return;i=Math.max(0,Math.min(cur.n-1,i));const d=$('#deck');d.scrollTo({left:i*d.clientWidth});idx=i;sync()}
+function sync(){
+  $('#no').textContent=`${idx+1} / ${cur.n}`;$('#nt').textContent=cur.titles[idx];
+  $('#pv').disabled=idx===0;$('#nx').disabled=idx===cur.n-1;
+  document.querySelectorAll('.thumbs button').forEach((b,i)=>b.classList.toggle('cur',i===idx));
+}
+document.addEventListener('click',e=>{
+  const s=e.target.closest('[data-s]');
+  if(s){go(+s.dataset.s);$('#deck').scrollIntoView({block:'center'});return}
+  const g=e.target.closest('[data-go]');
+  if(g){e.preventDefault();location.hash=g.dataset.go==='cover'?'cover':g.dataset.go}
+});
+const Z=$('#zoom');
+function openZoom(i){Z.classList.remove('big');$('#zsize').textContent='더 크게';$('#zimg').src=`${cur.dir}${pad(i+1)}.jpg`;$('#zimg').alt=`${i+1}쪽 · ${cur.titles[i]}`;$('#zno').textContent=`${i+1} / ${cur.n}`;Z.classList.add('on');$('#zclose').focus()}
+$('#zclose').onclick=()=>Z.classList.remove('on');
+$('#zsize').onclick=()=>{const b=Z.classList.toggle('big');$('#zsize').textContent=b?'화면에 맞춤':'더 크게'};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')Z.classList.remove('on')});
+
+function route(){
+  const h=location.hash.slice(1)||'cover';
+  const t=talks.find(x=>x.id===h);
+  const v=t?'talk':(['cover','contents','program','discussion'].includes(h)?h:'cover');
+  if(t&&cur!==t)renderTalk(t);
+  document.querySelectorAll('.view').forEach(el=>el.classList.toggle('on',el.id===v));
+  document.querySelectorAll('.tabs button').forEach(b=>{const g=b.dataset.go;b.classList.toggle('on',g===h||(g==='talk-2'&&v==='talk'))});
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
