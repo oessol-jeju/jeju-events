@@ -90,6 +90,15 @@ a{color:inherit}
 .people li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .people b{font-size:16px;margin-right:6px}.people span{font-size:14px;color:var(--mute)}
 .people .lead{font-size:13px;font-weight:700;color:var(--tag);display:block}
+/* access */
+.tt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tt th{font-size:12px;font-weight:700;color:var(--mute);padding:10px 2px;border-bottom:1px solid var(--line);line-height:1.3}
+.tt td{text-align:center;padding:9px 2px;border-bottom:1px solid var(--line)}
+.tt tr:last-child td{border-bottom:0}
+.tt tr.hi td{background:#eef3dc;font-weight:800}
+.note{font-size:14px;color:var(--mute);line-height:1.65;margin:10px 2px 0}
+.call{display:block;margin-top:14px;text-align:center;background:var(--forest);color:#fff;border-radius:12px;min-height:52px;line-height:52px;font-weight:700;text-decoration:none}
+.steps{margin:0;padding-left:1.3em;font-size:15px;line-height:1.75}
 /* zoom */
 #zoom{position:fixed;inset:0;background:#05100a;z-index:20;display:none;flex-direction:column}
 #zoom.on{display:flex}
@@ -99,7 +108,7 @@ a{color:inherit}
 #zoom img{margin:auto;width:100%;max-width:none;display:block}
 #zoom.big img{width:220%}
 /* tabs */
-.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:1px solid var(--line);z-index:10;padding-bottom:env(safe-area-inset-bottom)}
+.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-top:1px solid var(--line);z-index:10;padding-bottom:env(safe-area-inset-bottom)}
 .tabs button{background:none;border:0;min-height:60px;font-size:13px;font-weight:600;color:var(--mute);position:relative}
 .tabs button.on{color:var(--ink)}
 .tabs button.on::before{content:"";position:absolute;top:8px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--lime)}
@@ -139,6 +148,7 @@ a{color:inherit}
       <div><b>주관</b>서귀포시, 제주관광공사</div>
       <div><b>문의</b>포럼 운영사무국 064-748-5885</div>
     </div>
+    <a class="call" href="#access">셔틀버스 · 오시는 길 ›</a>
   </div>
 </section>
 
@@ -149,8 +159,46 @@ a{color:inherit}
   <div class="pad"><ul class="people" id="people"></ul></div>
 </section>
 
+<section class="view" id="access" aria-label="오시는 길">
+  <div class="hd"><button class="back" data-go="contents">‹ 목차</button><p class="k">오시는 길</p><h2>셔틀버스 이용 안내</h2><p>WE 호텔 제주 · 서귀포시 1100로 453-95</p></div>
+  <div class="pad">
+    <div class="sec" style="margin-top:4px">정기 셔틀 운행 시간</div>
+    <table class="tt">
+      <thead><tr><th>호텔<br>출발</th><th>회수<br>사거리</th><th>중문<br>우체국</th><th>회수<br>사거리</th><th>호텔<br>도착</th></tr></thead>
+      <tbody>
+        <tr><td>09:20</td><td>09:27</td><td>09:35</td><td>09:45</td><td>09:55</td></tr>
+        <tr><td>10:00</td><td>10:07</td><td>10:15</td><td>10:23</td><td>10:30</td></tr>
+        <tr class="hi"><td>12:00</td><td>12:07</td><td>12:15</td><td>12:25</td><td>12:35</td></tr>
+        <tr><td>14:00</td><td>14:07</td><td>14:15</td><td>14:23</td><td>14:30</td></tr>
+        <tr class="hi"><td>17:05</td><td>17:12</td><td>17:20</td><td>17:30</td><td>17:40</td></tr>
+        <tr class="hi"><td>20:20</td><td>20:27</td><td>20:35</td><td>20:43</td><td>20:50</td></tr>
+        <tr><td>22:20</td><td>22:27</td><td>22:35</td><td>22:43</td><td>22:55</td></tr>
+      </tbody>
+    </table>
+    <p class="note">호텔 → 회수사거리 → 중문우체국 → 회수사거리 → 호텔 순으로 돕니다.<br>
+    <b style="color:var(--ink)">포럼 오실 때</b> 회수사거리 12:25 · 중문우체국 12:15 차를 타면 호텔에 12:35 도착합니다(등록 13:30).<br>
+    <b style="color:var(--ink)">포럼 마친 뒤(17:20)</b> 호텔에서 나가는 다음 차는 20:20입니다. 17:05 차는 폐회 전에 출발합니다.</p>
+    <a class="call" href="tel:0647301245">셔틀 예약 전화 064-730-1245</a>
+    <p class="note">이용 시간과 탑승 장소를 미리 예약해야 합니다. 시간표는 호텔 누리집 기준이며 바뀔 수 있으니 예약할 때 확인해 주세요.</p>
+
+    <div class="sec">회수사거리 탑승 장소</div>
+    <div class="info" style="margin-top:0">CU 편의점 앞 정류소에서 탑니다.<br>공항버스는 회수사거리 건너편(서귀포 방향 길)에 내리니, 길을 건너 CU 편의점 쪽으로 오세요.</div>
+
+    <div class="sec">제주공항에서 오실 때</div>
+    <ol class="steps">
+      <li>공항 4~5번 게이트 사이 정류소에서 공항리무진 800 · 801 · 800-1(심야)번 탑승</li>
+      <li>회수사거리(마을회관)에서 내림</li>
+      <li>CU 편의점 앞에서 호텔 셔틀 탑승(예약 필수)</li>
+    </ol>
+
+    <div class="sec">자가용 · 택시</div>
+    <div class="info" style="margin-top:0">공항에서 약 45분(34~43km). 비·눈·안개가 있으면 평화로 → 동광IC → 회수사거리 → 1100로 길이 낫습니다.<br>내비게이션: <b style="width:auto;color:var(--ink)">WE호텔제주</b> 또는 1100로 453-95</div>
+    <p class="note">출처: <a href="https://wehotel.co.kr/location/">WE 호텔 오시는 길</a> · 호텔 대표전화 <a href="tel:0647301200">064-730-1200</a></p>
+  </div>
+</section>
+
 <nav class="tabs" aria-label="화면">
-  <button data-go="cover">표지</button><button data-go="contents">목차</button><button data-go="talk-2">발표</button><button data-go="program">프로그램</button>
+  <button data-go="cover">표지</button><button data-go="contents">목차</button><button data-go="talk-2">발표</button><button data-go="program">프로그램</button><button data-go="access">오시는 길</button>
 </nav>
 </div>
 
@@ -185,7 +233,8 @@ const pad=i=>String(i).padStart(2,'0');
 $('#toc').innerHTML=
  `<li><button data-go="program"><span class="n">00</span><span><span class="t">프로그램</span><span class="w">시간표</span><span class="r">12. 15.(화) 13:30 등록 · 14:00 개회</span></span><span class="st">›</span></button></li>`+
  talks.map(t=>`<li><button data-go="${t.id}"><span class="n">${t.no}</span><span><span class="t">${t.kind} · ${t.time}</span><span class="w">${t.title}</span><span class="r">${t.who} · ${t.role}</span></span><span class="st${t.n?' ok':''}">${t.n?t.n+'쪽 ›':'준비 중 ›'}</span></button></li>`).join('')+
- `<li><button data-go="discussion"><span class="n">04</span><span><span class="t">종합토론 · 16:00</span><span class="w">협력·실행 방안</span><span class="r">좌장 최준석 · 토론자 6명</span></span><span class="st">›</span></button></li>`;
+ `<li><button data-go="discussion"><span class="n">04</span><span><span class="t">종합토론 · 16:00</span><span class="w">협력·실행 방안</span><span class="r">좌장 최준석 · 토론자 6명</span></span><span class="st">›</span></button></li>`+
+ `<li><button data-go="access"><span class="n">05</span><span><span class="t">오시는 길</span><span class="w">셔틀버스 이용 안내</span><span class="r">회수사거리 · 중문우체국 · 예약 064-730-1245</span></span><span class="st">›</span></button></li>`;
 
 $('#prog').innerHTML=prog.map(([tm,ti,ds,go])=>`<li class="${go?'talk':''}"><span class="tm">${tm}</span><span><div class="ti">${ti}</div>${ds?`<div class="ds">${ds}</div>`:''}${go?`<button data-go="${go}">${go==='discussion'?'토론자 보기':'발표 자료 보기'} ›</button>`:''}</span></li>`).join('');
 
@@ -232,7 +281,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')Z.classList.remove('
 function route(){
   const h=location.hash.slice(1)||'cover';
   const t=talks.find(x=>x.id===h);
-  const v=t?'talk':(['cover','contents','program','discussion'].includes(h)?h:'cover');
+  const v=t?'talk':(['cover','contents','program','discussion','access'].includes(h)?h:'cover');
   if(t&&cur!==t)renderTalk(t);
   document.querySelectorAll('.view').forEach(el=>el.classList.toggle('on',el.id===v));
   document.querySelectorAll('.tabs button').forEach(b=>{const g=b.dataset.go;b.classList.toggle('on',g===h||(g==='talk-2'&&v==='talk'))});
