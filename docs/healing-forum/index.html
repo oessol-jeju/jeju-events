@@ -308,7 +308,7 @@ const pad=i=>String(i).padStart(2,'0');
 
 $('#toc').innerHTML=
  `<li><button data-go="program"><span class="n">00</span><span><span class="t">프로그램</span><span class="w">시간표</span><span class="r">12. 15.(화) 13:30 등록 · 14:00 개회</span></span><span class="st">›</span></button></li>`+
- talks.map(t=>`<li><button data-go="${t.id}"><span class="n">${t.no}</span><span><span class="t">${t.kind} · ${t.time}</span><span class="w">${t.title}</span><span class="r">${t.who} · ${t.role}</span></span><span class="st${t.n?' ok':''}">${t.n?t.n+'쪽 ›':'준비 중 ›'}</span></button></li>`).join('')+
+ talks.map(t=>`<li><button data-go="${t.id}"><span class="n">${t.no}</span><span><span class="t">${t.kind} · ${t.time}</span><span class="w">${t.title}</span><span class="r">${t.who} · ${t.role}</span></span><span class="st${t.n?' ok':''}">${t.n?t.n+'쪽 ›':'›'}</span></button></li>`).join('')+
  `<li><button data-go="discussion"><span class="n">04</span><span><span class="t">종합토론 · 16:00</span><span class="w">협력·실행 방안</span><span class="r">좌장 최준석 · 토론자 6명</span></span><span class="st ok">토론문 2편 ›</span></button></li>`+
  `<li><button data-go="access"><span class="n">05</span><span><span class="t">오시는 길</span><span class="w">셔틀버스 이용 안내</span><span class="r">회수사거리 · 중문우체국 · 예약 064-730-1245</span></span><span class="st">›</span></button></li>`;
 
@@ -320,7 +320,7 @@ let cur=null,idx=0;
 function renderTalk(t){
   cur=t;idx=0;
   const head=`<div class="hd"><button class="back" data-go="contents">‹ 목차</button><p class="k">${t.no} · ${t.kind} · ${t.time}</p><h2>${t.title}</h2>${t.sub?`<p>${t.sub}</p>`:''}<div class="speaker"><b>${t.who}</b><span>${t.role}</span></div><div class="rule"></div></div>`;
-  if(!t.n){$('#talk').innerHTML=head+`<div class="pad"><div class="wait"><b>발표 자료 준비 중</b>자료를 받는 대로 이 자리에 올립니다.</div></div>`;return}
+  if(!t.n){$('#talk').innerHTML=head+``;return}
   const sl=Array.from({length:t.n},(_,i)=>`<div class="sl"><img src="${t.dir}${pad(i+1)}.jpg" alt="${i+1}쪽 · ${t.titles[i]}" loading="${i<2?'eager':'lazy'}" data-i="${i}"></div>`).join('');
   $('#talk').innerHTML=head+
    `<div class="deck" id="deck" tabindex="0" aria-label="발표 화면, 옆으로 넘기기">${sl}</div>
