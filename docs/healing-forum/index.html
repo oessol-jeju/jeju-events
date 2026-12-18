@@ -114,11 +114,55 @@ a{color:inherit}
 #zoom img{margin:auto;width:100%;max-width:none;display:block}
 #zoom.big img{width:220%}
 /* tabs */
-.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-top:1px solid var(--line);z-index:10;padding-bottom:env(safe-area-inset-bottom)}
+.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;display:grid;grid-template-columns:repeat(6,1fr);background:var(--card);border-top:1px solid var(--line);z-index:10;padding-bottom:env(safe-area-inset-bottom)}
 .tabs button{background:none;border:0;min-height:60px;font-size:13px;font-weight:600;color:var(--mute);position:relative}
 .tabs button.on{color:var(--ink)}
 .tabs button.on::before{content:"";position:absolute;top:8px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--lime)}
 .foot{font-size:13px;color:var(--mute);text-align:center;padding:8px 16px 18px;line-height:1.7}
+/* report */
+.info.kv div{display:grid;grid-template-columns:4.2em 1fr}
+.info.kv b{width:auto}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+.stats div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 8px;text-align:center}
+.stats b{display:block;font-size:26px;line-height:1.1;color:var(--lime);font-variant-numeric:tabular-nums}
+.stats span{font-size:13px;opacity:.85}
+.lede{font-size:16px;line-height:1.75;margin:0 0 4px;word-break:keep-all}
+.vids{display:grid;gap:12px}
+.vid{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.vid .fr{aspect-ratio:16/9;background:#0c1810;position:relative}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .ready{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#cfd8cc;font-size:14px;background:#0c1810 center/cover no-repeat}
+.vid .ready::before{content:"";position:absolute;inset:0;background:rgba(8,20,12,.62)}
+.vid .ready *{position:relative}
+.vid .ready b{font-size:16px;color:#fff}
+.vid .cap{padding:11px 14px 13px}
+.vid .cap .t{font-size:13px;color:var(--tag);font-weight:700;display:block}
+.vid .cap .w{font-size:16px;font-weight:700;display:block;line-height:1.35}
+.vid .cap .r{font-size:13px;color:var(--mute);display:block;margin-top:2px}
+.acc{display:grid;gap:8px}
+.acc details{background:var(--card);border:1px solid var(--line);border-radius:12px}
+.acc summary{list-style:none;cursor:pointer;padding:14px 40px 14px 14px;position:relative;min-height:56px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--tag);font-weight:700}
+.acc details[open] summary::after{content:"−"}
+.acc summary .t{font-size:13px;color:var(--tag);font-weight:700;display:block}
+.acc summary .w{font-size:16px;font-weight:700;display:block;line-height:1.35}
+.acc summary .r{font-size:13px;color:var(--mute);display:block;margin-top:2px}
+.acc .bd{padding:0 16px 16px;font-size:15.5px;line-height:1.75;word-break:keep-all}
+.acc .bd ul,.acc .bd ol{margin:0;padding-left:1.2em}.acc .bd li{margin-bottom:8px}
+.acc .bd p{margin:0 0 10px}.acc .bd h4{font-size:15.5px;margin:14px 0 4px;padding-left:9px;border-left:3px solid var(--lime)}
+.props{counter-reset:p;list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.props li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 50px;position:relative;font-size:15px;line-height:1.65;word-break:keep-all}
+.props li::before{counter-increment:p;content:counter(p);position:absolute;left:14px;top:12px;width:24px;height:24px;border-radius:50%;background:var(--lime);color:var(--forest);font-weight:800;font-size:14px;text-align:center;line-height:24px}
+.props b{display:block;font-size:16px}
+.props span{color:var(--mute);font-size:13px}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.gal button{border:0;padding:0;background:var(--card);border-radius:8px;overflow:hidden;position:relative}
+.gal img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.gal span{position:absolute;left:5px;bottom:5px;background:rgba(10,24,15,.78);color:#fff;font-size:12px;line-height:1;padding:4px 6px;border-radius:4px}
+#zcap{color:#e6ece2;font-size:14px;line-height:1.6;padding:10px 16px 18px;margin:0;display:none;word-break:keep-all}
+#zoom.ph #zcap{display:block}
+#zoom.ph #zsize{visibility:hidden}
 @media(prefers-reduced-motion:no-preference){.deck{scroll-behavior:smooth}}
 </style>
 </head>
@@ -132,8 +176,8 @@ a{color:inherit}
     <p class="sub">제주의 숲, 치유관광의 길을 묻다</p>
     <p class="when">2026. 12. 15.(화) 14:00~17:20<br>WE 호텔 제주 에메랄드홀</p>
     <div class="grow"></div>
-    <a class="btn pri" href="#contents">자료집 열기</a>
-    <a class="btn ghost" href="#program">프로그램 보기</a>
+    <a class="btn pri" href="#report">결과보고 · 영상 보기</a>
+    <a class="btn ghost" href="#contents">자료집 열기</a>
     <div class="credit">PHOTO YOO SANG HO</div>
   </div>
 </section>
@@ -154,6 +198,33 @@ a{color:inherit}
       <div><b>문의</b>포럼 운영사무국 064-748-5885</div>
     </div>
     <a class="call" href="#access">셔틀버스 · 오시는 길 ›</a>
+  </div>
+</section>
+
+<section class="view" id="report" aria-label="결과보고">
+  <div class="hd"><button class="back" data-go="contents">‹ 목차</button><p class="k">결과보고</p><h2>제주의 숲, 치유관광의 길을 묻다</h2><p>2026. 12. 15.(화) 14:00~17:20 · WE 호텔 제주 에메랄드홀</p>
+    <div class="stats"><div><b>82</b><span>참석(명)</span></div><div><b>3</b><span>강연·발표</span></div><div><b>7</b><span>좌장·토론자</span></div></div></div>
+  <div class="pad">
+    <p class="lede">「치유관광산업 육성에 관한 법률」 시행 첫해, 행정·도의회·학계·관광업계·산림치유 현장이 한자리에 모여 제주형 치유관광의 협력·실행 방안을 논의했습니다.</p>
+    <div class="info kv">
+      <div><b>주최</b>제주특별자치도</div>
+      <div><b>주관</b>서귀포시, 제주관광공사</div>
+      <div><b>참석</b>82명(현장 등록 69명, 내빈·연사·좌장·토론자·사회 13명)</div>
+      <div><b>사회</b>우상임</div>
+    </div>
+
+    <div class="sec">발표 영상</div>
+    <div class="vids" id="vids"></div>
+
+    <div class="sec">순서별 요지</div>
+    <div class="acc" id="sums"></div>
+
+    <div class="sec">발표·토론의 공통 제안</div>
+    <ol class="props" id="props"></ol>
+
+    <div class="sec">현장 사진 <span style="font-weight:500;font-size:14px;color:var(--mute)">30장 · 누르면 크게</span></div>
+    <div class="gal" id="gal"></div>
+    <p class="src">요지는 현장 녹음을 정리한 결과보고서 발언 요약을 옮겼습니다.</p>
   </div>
 </section>
 
@@ -268,13 +339,14 @@ a{color:inherit}
 </section>
 
 <nav class="tabs" aria-label="화면">
-  <button data-go="cover">표지</button><button data-go="contents">목차</button><button data-go="talk-2">발표</button><button data-go="program">프로그램</button><button data-go="access">오시는 길</button>
+  <button data-go="cover">표지</button><button data-go="report">결과보고</button><button data-go="contents">목차</button><button data-go="talk-2">발표</button><button data-go="program">프로그램</button><button data-go="access">오시는 길</button>
 </nav>
 </div>
 
 <div id="zoom" role="dialog" aria-label="발표 화면 크게 보기">
   <div class="zt"><button id="zclose">닫기</button><span id="zno"></span><button id="zsize">더 크게</button></div>
   <div class="zs"><img id="zimg" alt=""></div>
+  <p id="zcap"></p>
 </div>
 
 <script>
@@ -305,6 +377,7 @@ const $=s=>document.querySelector(s);
 const pad=i=>String(i).padStart(2,'0');
 
 $('#toc').innerHTML=
+ `<li><button data-go="report"><span class="n">★</span><span><span class="t">결과보고 · 12. 15. 개최</span><span class="w">포럼 결과와 발표 영상</span><span class="r">참석 82명 · 순서별 요지 · 현장 사진 30장</span></span><span class="st ok">›</span></button></li>`+
  `<li><button data-go="program"><span class="n">00</span><span><span class="t">프로그램</span><span class="w">시간표</span><span class="r">12. 15.(화) 13:30 등록 · 14:00 개회</span></span><span class="st">›</span></button></li>`+
  talks.map(t=>`<li><button data-go="${t.id}"><span class="n">${t.no}</span><span><span class="t">${t.kind} · ${t.time}</span><span class="w">${t.title}</span><span class="r">${t.who} · ${t.role}</span></span><span class="st${t.n?' ok':''}">${t.n?t.n+'쪽 ›':'›'}</span></button></li>`).join('')+
  `<li><button data-go="discussion"><span class="n">04</span><span><span class="t">종합토론 · 16:00</span><span class="w">협력·실행 방안</span><span class="r">좌장 최준석 · 토론자 6명</span></span><span class="st ok">토론문 2편 ›</span></button></li>`+
@@ -313,6 +386,42 @@ $('#toc').innerHTML=
 $('#prog').innerHTML=prog.map(([tm,ti,ds,go])=>`<li class="${go?'talk':''}"><span class="tm">${tm}</span><span><div class="ti">${ti}</div>${ds?`<div class="ds">${ds}</div>`:''}${go?`<button data-go="${go}">${go==='discussion'?'토론자 보기':'발표 자료 보기'} ›</button>`:''}</span></li>`).join('');
 
 $('#people').innerHTML=people.map(([l,n,r,d])=>`<li>${l?`<span class="lead">${l}</span>`:''}<b>${n}</b><span>${r}</span>${d?`<br><button class="doc" data-go="${d}">토론문 보기 ›</button>`:''}</li>`).join('');
+
+
+// 결과보고 — 영상: 유튜브 링크를 받으면 yt에 영상 ID(11자)를 넣는다
+const videos=[
+ {kind:'개회',title:'개회사 · 환영사',who:'개회사 문성종 제주관광공사 사장 · 환영사 김희찬 서귀포시장',poster:5,yt:''},
+ {kind:'기조강연',title:'세계적인 숲이 제주의 숲이다',who:'신원섭 세계산림치유포럼 회장(전 산림청장)',poster:13,yt:''},
+ {kind:'주제발표 1',title:'치유관광 협력 모델 — 서귀포 치유의 숲 사례',who:'양은영 서귀포시산림휴양관리소 주무관',poster:17,yt:''},
+ {kind:'주제발표 2',title:'숲이 여는 치유관광의 내일',who:'이현진 국립산림과학원 산림휴먼서비스연구과 박사',poster:20,yt:''},
+ {kind:'종합토론',title:'제주 치유관광 활성화를 위한 협력·실행 방안',who:'좌장 최준석 제주관광학회 회장 · 토론자 6명',poster:22,yt:''}
+];
+const sums=[
+ ['개회사 · 환영사','관광의 흐름은 쉬고 회복하는 여행으로','문성종 제주관광공사 사장 · 김희찬 서귀포시장',
+  `<h4>개회사 — 문성종 제주관광공사 사장</h4><ul><li>관광의 흐름이 둘러보는 여행에서 쉬고 회복하는 여행으로 바뀌고 있다.</li><li>방문객 수보다 얼마나 오래 머물며 지역과 어떤 경험을 나누는지가 중요하다. 머무는 시간이 숙박·음식·체험으로 이어지는 선순환 구조를 만들어야 한다.</li><li>공사는 골목상권과 지역을 살리는 체류형 관광으로 전환하며, 그 중심이 치유관광이다.</li><li>포럼에서 나온 의견은 공사 차원에서 적극 검토해 추진하겠다.</li></ul>
+  <h4>환영사 — 김희찬 서귀포시장</h4><ul><li>자연 속에 머물며 몸과 마음을 돌보려는 여행 수요가 늘고 있고, 올해 4월 「치유관광산업 육성에 관한 법률」 시행으로 제도적 기반이 마련되었다.</li><li>한라산에서 바다로 이어지는 숲과 오름, 해안과 올레길, 제주 사람들의 삶과 문화 자체가 치유관광 자원이다.</li><li>서귀포시는 10여 년간 서귀포 치유의 숲을 중심으로 맞춤형 산림치유 프로그램을 운영해 왔으며, 이제 그 경험을 관광과 연계해 확장할 때다.</li><li>숲에서의 치유가 숙박·음식·문화 체험으로 이어지도록 행정·관광업계·학계·지역사회의 협력이 중요하다.</li></ul>`],
+ ['기조강연','세계적인 숲이 제주의 숲이다','신원섭 세계산림치유포럼 회장(전 산림청장)',
+  `<ol><li><b>수요는 충분하다.</b> 국민의 산림복지·휴양 경험률이 90% 가까이 되고, 경험자의 90% 정도가 만족한다. 2040년까지 산림복지 수요가 1.6배 정도 늘 것이라는 전망도 있다.</li><li><b>제주가 산림치유의 중심이 될 근거.</b> 곶자왈 같은 온대우림의 독보적 자원, 과학적으로 검증된 숲의 치유 효과, 겨울에도 야외 프로그램이 가능한 기후, 서귀포 치유의 숲과 지역 산림치유지도사라는 인프라, 늘어나는 체류일수와 고령화에 따른 수요.</li><li><b>산림치유는 숲이 중심이어야 한다.</b> 숲의 치유 인자와 자원 특성을 활용해야 산림치유다. 체류형·근거 중심 모델을 설계할 시기다.</li><li><b>효과의 메커니즘을 밝혀야 한다.</b> 어떤 숲의 어떤 요소가 어떤 효과를 내는지 규명되어야 처방형 산림치유, 의료계 연계, 산업화가 가능하다.</li><li><b>국가 주도에서 민간 중심 산업화로.</b> 특화된 틈새 프로그램은 다학제 민간 전문가의 협업으로 만들고, 웰니스·의료관광과 연결해 시장을 넓혀야 한다.</li><li><b>국제화.</b> 제주의 숲은 세계적인 산림치유 플랫폼이 될 잠재력이 있다. 국제 공동 연구를 함께 해 나가자.</li></ol>`],
+ ['주제발표 1','치유관광 협력 모델 — 서귀포 치유의 숲 사례','양은영 서귀포시산림휴양관리소 주무관',
+  `<ol><li><b>10년의 공공 실증.</b> 한라산 남사면 해발 320~760m 난대·온대 복합림을 보전하고 테마 숲길과 3.8km 무장애 나눔길을 조성했다. 누적 방문객 100만 명, 만족도 96.4%.</li><li><b>마을과의 상생.</b> 차롱치유밥상, 임산물 판매장 차롱가게처럼 지역 식재료와 치유를 결합해 관광 소비가 주민 소득으로 이어지게 했다. 제주관광공사와 함께한 야간 숲 프로그램도 성공 사례다.</li><li><b>한계와 과제.</b> 콘텐츠 기획력·대외 홍보·관광산업 연계가 필요하고, 중산간 기상 여건과 숲에만 머무는 동선은 공공의 힘만으로 풀기 어렵다.</li><li><b>5대 정책 과제.</b> 도시숲–중산간–해안을 잇는 입체적 웰니스 체계, 효과 검증과 기상 대응 하이브리드 체계, 활동가·지도사 역할 분담과 인재 육성, 도·시·공사·학계·민간의 협력 거버넌스, 예약 정원 대신 마을 치유 거점·카름스테이로 방문객 분산.</li></ol>`],
+ ['주제발표 2','숲이 여는 치유관광의 내일','이현진 국립산림과학원 산림휴먼서비스연구과 박사',
+  `<ol><li><b>산림치유는 제도·인프라·인력을 이미 갖췄다.</b> 2010년 법제화, 전국 치유의 숲 60개소, 국립산림치유원 2개소, 산림치유지도사 3천여 명.</li><li><b>근거는 빅데이터로 고도화되고 있다.</b> 건강보험 데이터와 연계한 분석으로 산림 활동이 많은 사람일수록 정신질환 발병률이 10% 낮다는 근거를 제시했다.</li><li><b>데이터 표준화와 디지털 전환.</b> 공통 데이터 수집(DX)과 AI 기반 효과 예측·맞춤 제안(AX)을 연구하고, 사전·사후 측정 플랫폼을 구축했다.</li><li><b>체류형 상품과 지역 연계가 관건이다.</b> 국립산림치유원 이용자 중 3박 이상은 2%. 국립진안고원산림치유원은 주민 협의체로 개원 전 매출 1억 2천만 원, 일자리 32개를 만들었다.</li><li><b>제주는 전국 첫 치유관광 거점이 될 수 있다.</b> 산림·해양·기후 자원과 근거 데이터로 제주형 산림치유 관광 모델을 만들 수 있다.</li></ol>`],
+ ['종합토론','제주 치유관광 활성화를 위한 협력·실행 방안','좌장 최준석 제주관광학회 회장 · 토론자 6명',
+  `<p><b>한덕환 제주특별자치도 관광정책과장</b> — 치유관광산업을 민선 9기 핵심 정책으로 추진. 제주형 치유관광 기본계획 수립 용역, 웰니스관광 조례 전면 개정 검토, 3개월마다 도지사 주재 제주관광 전략회의를 행정 내부 컨트롤타워로 삼겠다.</p>
+  <p><b>한영조 제주산림치유지도사협회 회장</b> — 제주 고유의 나무·오름 굼부리·바람·곶자왈 지열·해안 등 30여 개 치유 요소의 가치를 체계화해 상품으로 발전시키자.</p>
+  <p><b>송영옥 제주특별자치도 산림녹지과 팀장</b> — 휴양림 숙박, 치유의 숲 프로그램, 숲길, 차롱밥상을 따로 예약해야 하는 현실. 내년부터 산림복지 통합 플랫폼 구성을 과제로 삼겠다.</p>
+  <p><b>문명호 제주특별자치도관광협회 마케팅실장</b> — 여행업계의 초기 참여, 기업 연수·MICE·워케이션 등 유형별 상품, 탐나오·설명회·팸투어 활용, 융복합 모델, 만족도·재방문·지역경제 효과로 성과 평가.</p>
+  <p><b>고미 제주특별자치도의회 홍보담당관</b> — '왜 제주에서 쉬어야 하는가'에 답하는 스토리텔링과 브랜딩. 기획 단계부터 판매 플랫폼·역할·수익 배분까지 설계하자.</p>
+  <p><b>김순영 WE호텔 웰니스센터장</b> — 숲·오름·바다·올레를 나누지 않는 제주의 특성에 맞게 제주 전체를 하나의 치유공원으로 보자.</p>
+  <p><b>청중 질의·응답</b> — 현장 의견 수렴, 해설사·업체·마을을 묶을 컨트롤타워와 예산, 주민 소득 연계를 물었고, 도는 제주관광공사와 함께 민간 거버넌스·마을 연계를 추진하겠다고 답했다.</p>`]
+];
+const props=[['체류형 연계','숲·숙박·식음·마을·해안을 잇는 체류형 상품과 통합 예약·플랫폼','양은영, 이현진, 송영옥, 문명호'],['협력 거버넌스와 컨트롤타워','기관·업계·학계·현장이 역할을 나누는 상시 협력 체계','양은영, 한덕환, 청중 질의'],['제주에 와야 하는 이유','제주만의 치유 가치와 이야기, 브랜드','고미, 김순영, 한영조, 신원섭'],['산림치유지도사의 역할 확장','해양·식음·관광과 연계한 복합 상품으로 역할과 소득 기반 확대','이현진, 한영조, 김순영, 좌장'],['근거와 품질 관리','효과 데이터의 표준화·축적과 품질관리 체계','신원섭, 양은영, 이현진'],['지역 상생과 성과 평가','관광 소비가 마을 소득으로, 만족도·재방문·지역경제 효과로 평가','양은영, 문명호, 좌장, 청중 질의']];
+const photos=[["등록", "포럼 시작 전, 객석 준비를 마친 에메랄드홀"], ["등록", "행사장 앞 등록대"], ["개회", "개회 — 「제주의 숲, 치유관광의 길을 묻다」"], ["개회", "개회 순서를 지켜보는 참석자들"], ["개회사·환영사", "개회사 — 문성종 제주관광공사 사장"], ["개회사·환영사", "개회사 — 문성종 제주관광공사 사장"], ["개회사·환영사", "환영사를 듣는 참석자들"], ["개회사·환영사", "환영사 — 김희찬 서귀포시장"], ["객석", "에메랄드홀 객석"], ["객석", "사회 — 우상임"], ["기념 촬영", "내빈·연사 기념 촬영"], ["기념 촬영", "손가락 하트로 함께한 기념 촬영"], ["기조강연", "기조강연 — 신원섭 세계산림치유포럼 회장(전 산림청장)"], ["기조강연", "기조강연을 시작하는 신원섭 회장"], ["기조강연", "'왜 제주인가' 근거를 설명하는 신원섭 회장"], ["기조강연", "기조강연을 듣는 참석자들"], ["주제발표 1", "주제발표 1 — 양은영 서귀포시산림휴양관리소 주무관"], ["주제발표 1", "서귀포 치유의 숲 협력 사례를 소개하는 양은영 주무관"], ["주제발표 2", "주제발표 2 「숲이 여는 치유관광의 내일」"], ["주제발표 2", "주제발표 2 — 이현진 국립산림과학원 박사"], ["종합토론", "종합토론 전경"], ["종합토론", "좌장과 토론자들의 종합토론"], ["종합토론", "종합토론석의 좌장·토론자 7명"], ["토론", "좌장 — 최준석 제주관광학회 회장"], ["토론", "한덕환 제주특별자치도 관광정책과장"], ["토론", "송영옥 제주특별자치도 산림녹지과 팀장"], ["토론", "고미 제주특별자치도의회 홍보담당관"], ["토론", "한영조 제주산림치유지도사협회 회장"], ["토론", "문명호 제주특별자치도관광협회 마케팅실장"], ["토론", "김순영 WE호텔 웰니스센터장"]];
+const RD='report/';
+$('#vids').innerHTML=videos.map(v=>`<div class="vid"><div class="fr">${v.yt?`<iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?rel=0" title="${v.kind} · ${v.title}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>`:`<div class="ready" style="background-image:url(${RD}t${pad(v.poster)}.jpg)"><b>영상 준비 중</b><span>편집을 마치는 대로 올립니다</span></div>`}</div><div class="cap"><span class="t">${v.kind}</span><span class="w">${v.title}</span><span class="r">${v.who}</span></div></div>`).join('');
+$('#sums').innerHTML=sums.map(([k,w,r,b])=>`<details><summary><span class="t">${k}</span><span class="w">${w}</span><span class="r">${r}</span></summary><div class="bd">${b}</div></details>`).join('');
+$('#props').innerHTML=props.map(([b,t,w])=>`<li><b>${b}</b>${t}<br><span>${w}</span></li>`).join('');
+$('#gal').innerHTML=photos.map(([l,c],i)=>`<button data-ph="${i}" aria-label="사진 ${i+1} · ${c}"><img src="${RD}t${pad(i+1)}.jpg" alt="" loading="lazy"><span>${l}</span></button>`).join('');
 
 let cur=null,idx=0;
 function renderTalk(t){
@@ -341,13 +450,16 @@ function sync(){
   document.querySelectorAll('.thumbs button').forEach((b,i)=>b.classList.toggle('cur',i===idx));
 }
 document.addEventListener('click',e=>{
+  const ph=e.target.closest('[data-ph]');
+  if(ph){openPhoto(+ph.dataset.ph);return}
   const s=e.target.closest('[data-s]');
   if(s){go(+s.dataset.s);$('#deck').scrollIntoView({block:'center'});return}
   const g=e.target.closest('[data-go]');
   if(g){e.preventDefault();location.hash=g.dataset.go==='cover'?'cover':g.dataset.go}
 });
 const Z=$('#zoom');
-function openZoom(i){Z.classList.remove('big');$('#zsize').textContent='더 크게';$('#zimg').src=`${cur.dir}${pad(i+1)}.jpg`;$('#zimg').alt=`${i+1}쪽 · ${cur.titles[i]}`;$('#zno').textContent=`${i+1} / ${cur.n}`;Z.classList.add('on');$('#zclose').focus()}
+function openPhoto(i){Z.classList.remove('big');Z.classList.add('ph');$('#zimg').src=`${RD}p${pad(i+1)}.jpg`;$('#zimg').alt=photos[i][1];$('#zcap').textContent=photos[i][1];$('#zno').textContent=`${i+1} / ${photos.length}`;Z.classList.add('on');$('#zclose').focus()}
+function openZoom(i){Z.classList.remove('big','ph');$('#zsize').textContent='더 크게';$('#zimg').src=`${cur.dir}${pad(i+1)}.jpg`;$('#zimg').alt=`${i+1}쪽 · ${cur.titles[i]}`;$('#zno').textContent=`${i+1} / ${cur.n}`;Z.classList.add('on');$('#zclose').focus()}
 $('#zclose').onclick=()=>Z.classList.remove('on');
 $('#zsize').onclick=()=>{const b=Z.classList.toggle('big');$('#zsize').textContent=b?'화면에 맞춤':'더 크게'};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')Z.classList.remove('on')});
@@ -355,7 +467,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')Z.classList.remove('
 function route(){
   const h=location.hash.slice(1)||'cover';
   const t=talks.find(x=>x.id===h);
-  const v=t?'talk':(['cover','contents','program','discussion','disc-han','disc-go','access'].includes(h)?h:'cover');
+  const v=t?'talk':(['cover','report','contents','program','discussion','disc-han','disc-go','access'].includes(h)?h:'cover');
   if(t&&cur!==t)renderTalk(t);
   document.querySelectorAll('.view').forEach(el=>el.classList.toggle('on',el.id===v));
   document.querySelectorAll('.tabs button').forEach(b=>{const g=b.dataset.go;b.classList.toggle('on',g===h||(g==='talk-2'&&v==='talk'))});
